@@ -2,3 +2,7 @@ __pycache__/
 .venv/
 *.pyc
 .pytest_cache/
+.cache/
+runs-smoke.json
+results-*.json
+run-full.log

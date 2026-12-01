@@ -1,0 +1,42 @@
+﻿{'docs': 102, 'llm_stats': {'calls': 256, 'cache_hits': 10, 'ungrounded': 2, 'clauses': 2524, 'prompt_tokens': 1313970, 'completion_tokens': 2033751, 'bad_json': 0}, 'weighted_f1': 0.564, 'weighted_recall': 0.5652, 'weighted_precision': 0.6459, 'excluded_small': ['Most Favored Nation', 'Price Restrictions']}
+Parties                            n=543 P=0.74 R=0.71 F1=0.72 miss=158 fp=104 
+Anti-Assignment                    n=137 P=0.80 R=0.59 F1=0.68 miss=56 fp=20 
+License Grant                      n=135 P=0.68 R=0.63 F1=0.65 miss=50 fp=39 
+Cap On Liability                   n=118 P=0.71 R=0.36 F1=0.48 miss=75 fp=17 
+Insurance                          n=117 P=0.87 R=0.38 F1=0.53 miss=73 fp=6 
+Audit Rights                       n=105 P=0.66 R=0.55 F1=0.60 miss=47 fp=29 
+Document Name                      n=102 P=0.31 R=0.47 F1=0.37 miss=54 fp=111 
+Agreement Date                     n= 93 P=0.81 R=0.87 F1=0.84 miss=12 fp=19 
+Governing Law                      n= 90 P=0.90 R=0.97 F1=0.93 miss=3 fp=10 
+Minimum Commitment                 n= 88 P=0.82 R=0.25 F1=0.38 miss=66 fp=5 
+Revenue/Profit Sharing             n= 87 P=0.76 R=0.60 F1=0.67 miss=35 fp=17 
+Effective Date                     n= 84 P=0.69 R=0.71 F1=0.70 miss=24 fp=27 
+Expiration Date                    n= 83 P=0.88 R=0.53 F1=0.66 miss=39 fp=6 
+Post-Termination Services          n= 82 P=0.18 R=0.46 F1=0.25 miss=44 fp=188 
+Exclusivity                        n= 78 P=0.43 R=0.56 F1=0.49 miss=34 fp=56 
+Rofr/Rofo/Rofn                     n= 68 P=0.81 R=0.28 F1=0.42 miss=49 fp=4 
+Change Of Control                  n= 62 P=0.62 R=0.61 F1=0.61 miss=24 fp=23 
+Ip Ownership Assignment            n= 61 P=0.27 R=0.48 F1=0.34 miss=32 fp=79 
+Non-Compete                        n= 59 P=0.64 R=0.69 F1=0.67 miss=18 fp=21 
+Covenant Not To Sue                n= 44 P=0.65 R=0.30 F1=0.41 miss=31 fp=7 
+Non-Transferable License           n= 43 P=0.56 R=0.63 F1=0.59 miss=16 fp=21 
+Termination For Convenience        n= 41 P=0.72 R=0.80 F1=0.76 miss=8 fp=12 
+Volume Restriction                 n= 35 P=0.20 R=0.09 F1=0.12 miss=32 fp=12 
+Renewal Term                       n= 31 P=0.64 R=0.84 F1=0.73 miss=5 fp=15 
+Affiliate License-Licensee         n= 27 P=0.59 R=0.48 F1=0.53 miss=14 fp=9 
+Competitive Restriction Exception  n= 27 P=0.25 R=0.74 F1=0.37 miss=7 fp=58 
+Irrevocable Or Perpetual License   n= 23 P=0.88 R=0.61 F1=0.72 miss=9 fp=2 
+Liquidated Damages                 n= 23 P=0.40 R=0.65 F1=0.50 miss=8 fp=21 
+Affiliate License-Licensor         n= 20 P=0.50 R=0.40 F1=0.44 miss=12 fp=9 
+Warranty Duration                  n= 19 P=0.54 R=0.37 F1=0.44 miss=12 fp=6 
+No-Solicit Of Employees            n= 18 P=0.93 R=0.72 F1=0.81 miss=5 fp=1 
+Notice Period To Terminate Renewal n= 18 P=0.76 R=0.83 F1=0.80 miss=3 fp=5 
+Uncapped Liability                 n= 16 P=0.20 R=0.50 F1=0.28 miss=8 fp=33 
+No-Solicit Of Customers            n= 15 P=1.00 R=0.73 F1=0.85 miss=4 fp=0 
+Joint Ip Ownership                 n= 14 P=1.00 R=0.50 F1=0.67 miss=7 fp=0 
+Non-Disparagement                  n= 12 P=0.60 R=0.58 F1=0.59 miss=5 fp=4 
+Third Party Beneficiary            n= 11 P=0.20 R=0.82 F1=0.32 miss=2 fp=37 
+Unlimited/All-You-Can-Eat-License  n=  6 P=1.00 R=0.33 F1=0.50 miss=4 fp=0 
+Source Code Escrow                 n=  5 P=1.00 R=0.40 F1=0.57 miss=3 fp=0 
+Most Favored Nation                n=  3 P=0.67 R=0.67 F1=0.67 miss=1 fp=1 (small)
+Price Restrictions                 n=  0 P=0.00 R=0.00 F1=0.00 miss=0 fp=35 (small)

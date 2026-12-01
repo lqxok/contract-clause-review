@@ -19,8 +19,8 @@
 
 ## 当前状态（请如实阅读）
 
-- 单元测试覆盖回查、表格、评测口径、CUAD 加载，共 7 个，用小型样例，不依赖模型与网络。
-- **尚未在完整 CUAD 上跑出模型成绩。** 仓库内没有任何 F1 数字；规则基线只覆盖 5 个类别，仅用于验证评测链路。
+- 单元测试覆盖回查、表格、评测口径、CUAD 加载，共 11 个（含 LLM 抽取器），用小型样例，不依赖模型与网络。
+- 已在 CUAD 官方 test 集上跑出一次实测结果，见文末「实测结果」。规则基线只覆盖 5 个类别，仅用于验证评测链路。
 - 接入真实模型需要 `pip install -e .[llm]` 并配置模型 key。
 
 ## 使用
@@ -31,4 +31,32 @@ uv run pytest
 # 下载 CUAD_v1.json 后：
 uv run python -m clausereview --cuad CUAD_v1.json --extractor keyword
 uv run python -m clausereview --cuad CUAD_v1.json --extractor langextract --limit 20
+```
+
+## 实测结果（2026-12-01）
+
+| 项 | 值 |
+| --- | --- |
+| 数据 | CUAD 官方 `test.json`：102 份合同、41 类 |
+| 模型 | DeepSeek-V4.1-Flash（`deepseek-flash`），零样本，单一提示，temperature=0 |
+| 加权 F1 | **0.564**（precision 0.646 / recall 0.565；各类权重均为 1，即等权宏平均） |
+| 不计入均值 | Most Favored Nation（3 条）、Price Restrictions（0 条），标注数 < 5 |
+| 调用 | 256 次，输入约 131 万 token，输出约 203 万 token；2 条模型摘录回查失败被丢弃 |
+
+逐类结果见 [results/summary-test102.txt](results/summary-test102.txt)。
+
+**口径与局限，引用这些数字前请先读：**
+
+- 命中规则是「预测区间与标注区间重叠 ≥ 50%（相对较短者）」，比 CUAD 官方的 AUPR / Jaccard 口径宽松，**不能与 CUAD 论文的数字直接对比**。
+- 只用了 OpenAI 兼容接口的直接抽取（`clausereview/llm.py`）；本次**没有**使用 Docling 解析，也**没有**使用 LangExtract。
+- 表格类条款的召回率**没有单独测过**，`tables.py` 目前只有单元测试，没有在真实合同上评估。
+- 表现差的类别集中在需要判断「是否存在」的条款：Volume Restriction（F1 0.12）、Post-Termination Services（精度 0.18）、Third Party Beneficiary（精度 0.20）、Uncapped Liability（精度 0.20）。Minimum Commitment、Rofr/Rofo/Rofn 的召回只有 0.25 到 0.28。这些是下一步改进的方向。
+- 只跑了一次，没有重复实验，也没有置信区间。
+
+复现：
+
+```powershell
+$env:CLAUSEREVIEW_API_KEY = "<你的 key>"
+uv run python -m clausereview --cuad <cuad>/data/test.json --extractor llm `
+  --descriptions <cuad>/category_descriptions.csv --jobs 8 --out results-test.json
 ```

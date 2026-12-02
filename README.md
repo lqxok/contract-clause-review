@@ -77,3 +77,16 @@ $env:CLAUSEREVIEW_API_KEY = "<你的 key>"
 uv run python -m clausereview --cuad <cuad>/data/test.json --extractor llm `
   --descriptions <cuad>/category_descriptions.csv --jobs 8 --out results-test.json
 ```
+
+### 提示词消融对比（15 份合同小样本，v1 vs v2）
+
+针对 102 份全量实测暴露的高误报类别（如 `Post-Termination Services`、`Uncapped Liability`、`Third Party Beneficiary`），在 `v2` 提示词中增加正反例约束与否定边界，在前 15 份合同上做同批对比：
+
+| 指标 | v1（基线） | v2（加正反例约束） | 变化 |
+| --- | --- | --- | --- |
+| 加权 F1 | 0.6113 | **0.6346** | **+0.0233** |
+| 加权 Precision | 0.6574 | **0.6946** | **+0.0372** |
+| 加权 Recall | 0.6105 | 0.6101 | -0.0004 |
+
+- `Uncapped Liability` F1 从 0.67 升至 **0.89**（Precision 0.57 → 1.00）；`Post-Termination Services` F1 从 0.22 升至 **0.35**；`Cap On Liability` F1 从 0.48 升至 **0.56**；但 `Minimum Commitment` 从 0.36 降至 0.20（过严约束的代价，后续需单独调优）。
+- 示例 HTML 审核报告见 [examples/demo_report.html](examples/demo_report.html)。

@@ -1,0 +1,411 @@
+{
+ "extractor": "llm",
+ "model": "deepseek-flash",
+ "prompt_version": "v1",
+ "docs": 15,
+ "llm_stats": {
+  "calls": 0,
+  "cache_hits": 35,
+  "ungrounded": 0,
+  "clauses": 363,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "bad_json": 0
+ },
+ "weighted_f1": 0.6113,
+ "weighted_recall": 0.6105,
+ "weighted_precision": 0.6574,
+ "per_category": {
+  "Affiliate License-Licensee": {
+   "support": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Affiliate License-Licensor": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Agreement Date": {
+   "support": 13,
+   "precision": 0.7857,
+   "recall": 0.8462,
+   "f1": 0.8148,
+   "missed": 2,
+   "false_positive": 3,
+   "counted": true
+  },
+  "Anti-Assignment": {
+   "support": 15,
+   "precision": 0.7857,
+   "recall": 0.6667,
+   "f1": 0.7213,
+   "missed": 5,
+   "false_positive": 3,
+   "counted": true
+  },
+  "Audit Rights": {
+   "support": 15,
+   "precision": 0.7,
+   "recall": 0.5333,
+   "f1": 0.6054,
+   "missed": 7,
+   "false_positive": 3,
+   "counted": true
+  },
+  "Cap On Liability": {
+   "support": 23,
+   "precision": 0.7778,
+   "recall": 0.3478,
+   "f1": 0.4807,
+   "missed": 15,
+   "false_positive": 2,
+   "counted": true
+  },
+  "Change Of Control": {
+   "support": 9,
+   "precision": 0.5,
+   "recall": 0.4444,
+   "f1": 0.4706,
+   "missed": 5,
+   "false_positive": 5,
+   "counted": true
+  },
+  "Competitive Restriction Exception": {
+   "support": 4,
+   "precision": 0.3,
+   "recall": 0.75,
+   "f1": 0.4286,
+   "missed": 1,
+   "false_positive": 7,
+   "counted": false
+  },
+  "Covenant Not To Sue": {
+   "support": 4,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6667,
+   "missed": 2,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Document Name": {
+   "support": 15,
+   "precision": 0.381,
+   "recall": 0.4667,
+   "f1": 0.4195,
+   "missed": 8,
+   "false_positive": 13,
+   "counted": true
+  },
+  "Effective Date": {
+   "support": 15,
+   "precision": 0.7143,
+   "recall": 0.6667,
+   "f1": 0.6897,
+   "missed": 5,
+   "false_positive": 4,
+   "counted": true
+  },
+  "Exclusivity": {
+   "support": 8,
+   "precision": 0.2727,
+   "recall": 0.5,
+   "f1": 0.3529,
+   "missed": 4,
+   "false_positive": 8,
+   "counted": true
+  },
+  "Expiration Date": {
+   "support": 11,
+   "precision": 0.9,
+   "recall": 0.8182,
+   "f1": 0.8571,
+   "missed": 2,
+   "false_positive": 1,
+   "counted": true
+  },
+  "Governing Law": {
+   "support": 13,
+   "precision": 0.8667,
+   "recall": 1.0,
+   "f1": 0.9286,
+   "missed": 0,
+   "false_positive": 2,
+   "counted": true
+  },
+  "Insurance": {
+   "support": 20,
+   "precision": 1.0,
+   "recall": 0.45,
+   "f1": 0.6207,
+   "missed": 11,
+   "false_positive": 0,
+   "counted": true
+  },
+  "Ip Ownership Assignment": {
+   "support": 13,
+   "precision": 0.3333,
+   "recall": 0.6154,
+   "f1": 0.4324,
+   "missed": 5,
+   "false_positive": 16,
+   "counted": true
+  },
+  "Irrevocable Or Perpetual License": {
+   "support": 3,
+   "precision": 0.75,
+   "recall": 1.0,
+   "f1": 0.8571,
+   "missed": 0,
+   "false_positive": 1,
+   "counted": false
+  },
+  "Joint Ip Ownership": {
+   "support": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "License Grant": {
+   "support": 29,
+   "precision": 0.7778,
+   "recall": 0.7931,
+   "f1": 0.7854,
+   "missed": 6,
+   "false_positive": 6,
+   "counted": true
+  },
+  "Liquidated Damages": {
+   "support": 2,
+   "precision": 0.2857,
+   "recall": 1.0,
+   "f1": 0.4444,
+   "missed": 0,
+   "false_positive": 5,
+   "counted": false
+  },
+  "Minimum Commitment": {
+   "support": 8,
+   "precision": 0.6667,
+   "recall": 0.25,
+   "f1": 0.3636,
+   "missed": 6,
+   "false_positive": 1,
+   "counted": true
+  },
+  "Most Favored Nation": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "No-Solicit Of Customers": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "No-Solicit Of Employees": {
+   "support": 2,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Non-Compete": {
+   "support": 8,
+   "precision": 0.8333,
+   "recall": 0.625,
+   "f1": 0.7143,
+   "missed": 3,
+   "false_positive": 1,
+   "counted": true
+  },
+  "Non-Disparagement": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Non-Transferable License": {
+   "support": 7,
+   "precision": 0.8333,
+   "recall": 0.7143,
+   "f1": 0.7692,
+   "missed": 2,
+   "false_positive": 1,
+   "counted": true
+  },
+  "Notice Period To Terminate Renewal": {
+   "support": 4,
+   "precision": 0.6,
+   "recall": 0.75,
+   "f1": 0.6667,
+   "missed": 1,
+   "false_positive": 2,
+   "counted": false
+  },
+  "Parties": {
+   "support": 67,
+   "precision": 0.7755,
+   "recall": 0.7463,
+   "f1": 0.7606,
+   "missed": 17,
+   "false_positive": 11,
+   "counted": true
+  },
+  "Post-Termination Services": {
+   "support": 20,
+   "precision": 0.1892,
+   "recall": 0.25,
+   "f1": 0.2154,
+   "missed": 15,
+   "false_positive": 30,
+   "counted": true
+  },
+  "Price Restrictions": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 3,
+   "counted": false
+  },
+  "Renewal Term": {
+   "support": 4,
+   "precision": 0.75,
+   "recall": 0.75,
+   "f1": 0.75,
+   "missed": 1,
+   "false_positive": 1,
+   "counted": false
+  },
+  "Revenue/Profit Sharing": {
+   "support": 7,
+   "precision": 0.3077,
+   "recall": 0.5714,
+   "f1": 0.4,
+   "missed": 3,
+   "false_positive": 9,
+   "counted": true
+  },
+  "Rofr/Rofo/Rofn": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Source Code Escrow": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Termination For Convenience": {
+   "support": 7,
+   "precision": 0.8333,
+   "recall": 0.7143,
+   "f1": 0.7692,
+   "missed": 2,
+   "false_positive": 1,
+   "counted": true
+  },
+  "Third Party Beneficiary": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 7,
+   "counted": false
+  },
+  "Uncapped Liability": {
+   "support": 5,
+   "precision": 0.5714,
+   "recall": 0.8,
+   "f1": 0.6667,
+   "missed": 1,
+   "false_positive": 3,
+   "counted": true
+  },
+  "Unlimited/All-You-Can-Eat-License": {
+   "support": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 0,
+   "false_positive": 0,
+   "counted": false
+  },
+  "Volume Restriction": {
+   "support": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 1,
+   "false_positive": 2,
+   "counted": false
+  },
+  "Warranty Duration": {
+   "support": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "missed": 1,
+   "false_positive": 1,
+   "counted": false
+  }
+ },
+ "excluded_small": [
+  "Affiliate License-Licensee",
+  "Affiliate License-Licensor",
+  "Competitive Restriction Exception",
+  "Covenant Not To Sue",
+  "Irrevocable Or Perpetual License",
+  "Joint Ip Ownership",
+  "Liquidated Damages",
+  "Most Favored Nation",
+  "No-Solicit Of Customers",
+  "No-Solicit Of Employees",
+  "Non-Disparagement",
+  "Notice Period To Terminate Renewal",
+  "Price Restrictions",
+  "Renewal Term",
+  "Rofr/Rofo/Rofn",
+  "Source Code Escrow",
+  "Third Party Beneficiary",
+  "Unlimited/All-You-Can-Eat-License",
+  "Volume Restriction",
+  "Warranty Duration"
+ ]
+}

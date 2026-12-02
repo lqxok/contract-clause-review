@@ -48,3 +48,26 @@ def test_call_uses_cache_and_never_needs_key_when_cached(tmp_path, monkeypatch):
     assert ex._call("p", ["A"]) == {"A": ["x"]}
     assert ex._call("p", ["A"]) == {"A": ["x"]}
     assert len(posted) == 1 and ex.stats["cache_hits"] == 1 and ex.stats["prompt_tokens"] == 5
+
+
+def test_prompt_v2_and_cli_html_dir(tmp_path, monkeypatch):
+    import pytest
+    from clausereview.__main__ import main
+
+    ex = OpenAICompatExtractor(cache_dir=tmp_path, prompt_version="v2")
+    assert "Precision & Recall Guidelines" in ex.system_prompt
+    with pytest.raises(ValueError, match="unknown prompt_version"):
+        OpenAICompatExtractor(cache_dir=tmp_path, prompt_version="v99")
+
+    ctx = "This Agreement shall be governed by the laws of the State of New York."
+    ans = "governed by the laws of the State of New York"
+    cuad = tmp_path / "cuad.json"
+    cuad.write_text(
+        json.dumps({"data": [{"title": "DemoDoc", "paragraphs": [{"context": ctx, "qas": [
+            {"id": "DemoDoc__Governing Law", "answers": [{"text": ans, "answer_start": ctx.find(ans)}]}
+        ]}]}]}),
+        encoding="utf-8",
+    )
+    html_dir = tmp_path / "html"
+    assert main(["--cuad", str(cuad), "--extractor", "keyword", "--html-dir", str(html_dir)]) == 0
+    assert (html_dir / "DemoDoc.html").is_file()

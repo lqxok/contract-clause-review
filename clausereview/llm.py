@@ -24,7 +24,7 @@ PROMPT_VERSION = "v1"
 CHUNK_CHARS = 24000
 OVERLAP_CHARS = 1500
 
-SYSTEM = (
+SYSTEM_V1 = (
     "You are a contract review assistant. Given a passage of a commercial contract and a list of clause "
     "categories (with descriptions), find the text in the passage that belongs to each category.\n"
     "Rules:\n"
@@ -34,6 +34,22 @@ SYSTEM = (
     "3. Only include categories that are actually present in this passage; omit the rest.\n"
     "4. Reply with a single JSON object: {\"<category>\": [\"<excerpt>\", ...], ...}. No other text."
 )
+
+# v2 针对 102 份 CUAD 实测中暴露的高误报 / 高漏检类别补充了正反例约束：
+#   - 抑制高误报：Post-Termination Services / Third Party Beneficiary / Uncapped Liability / Price Restrictions / Volume Restriction
+#   - 提高召回：Minimum Commitment / Rofr/Rofo/Rofn / Cap On Liability
+SYSTEM_V2 = (
+    SYSTEM_V1
+    + "\nPrecision & Recall Guidelines:\n"
+    "- Be strict on absence: do NOT tag general boilerplate, standard 'no third-party beneficiaries' disclaimers, "
+    "or ordinary pricing/fee schedules as 'Third Party Beneficiary', 'Price Restrictions', or 'Volume Restriction'.\n"
+    "- 'Post-Termination Services': only extract obligations to provide transition/wind-down services AFTER termination, not general termination notice or survival clauses.\n"
+    "- 'Uncapped Liability': only extract explicit carve-outs where liability is unlimited/uncapped, not standard indemnity or liability caps.\n"
+    "- 'Minimum Commitment' & 'Rofr/Rofo/Rofn': look carefully for minimum purchase/royalty obligations and right-of-first-refusal/offer/negotiation clauses."
+)
+
+SYSTEM = SYSTEM_V1  # 向后兼容
+PROMPTS = {"v1": SYSTEM_V1, "v2": SYSTEM_V2}
 
 
 def load_descriptions(csv_path: str | Path) -> dict[str, str]:
@@ -66,12 +82,17 @@ def chunk(text: str, size: int = CHUNK_CHARS, overlap: int = OVERLAP_CHARS) -> l
 class OpenAICompatExtractor:
     def __init__(self, model: str = "deepseek-flash", base_url: str = "https://api.deepseek.com",
                  descriptions: dict[str, str] | None = None, cache_dir: str | Path = ".cache/llm",
-                 api_key_env: str = "CLAUSEREVIEW_API_KEY", timeout: float = 300.0, max_retries: int = 3):
+                 api_key_env: str = "CLAUSEREVIEW_API_KEY", timeout: float = 300.0, max_retries: int = 3,
+                 prompt_version: str = PROMPT_VERSION):
+        if prompt_version not in PROMPTS:
+            raise ValueError(f"unknown prompt_version: {prompt_version}")
         self.model, self.base_url = model, base_url.rstrip("/")
         self.descriptions = descriptions or {}
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.api_key_env, self.timeout, self.max_retries = api_key_env, timeout, max_retries
+        self.prompt_version = prompt_version
+        self.system_prompt = PROMPTS[prompt_version]
         self.stats = {"calls": 0, "cache_hits": 0, "ungrounded": 0, "clauses": 0,
                       "prompt_tokens": 0, "completion_tokens": 0, "bad_json": 0}
         self._lock = threading.Lock()
@@ -87,7 +108,7 @@ class OpenAICompatExtractor:
 
     def _call(self, passage: str, categories: list[str]) -> dict:
         user = self._user_prompt(passage, categories)
-        key = hashlib.sha256(f"{PROMPT_VERSION}|{self.model}|{SYSTEM}|{user}".encode()).hexdigest()
+        key = hashlib.sha256(f"{self.prompt_version}|{self.model}|{self.system_prompt}|{user}".encode()).hexdigest()
         path = self.cache_dir / f"{key}.json"
         if path.exists():
             self._bump(cache_hits=1)
@@ -96,7 +117,7 @@ class OpenAICompatExtractor:
         if not api_key:
             raise RuntimeError(f"set {self.api_key_env} in the environment")
         body = {"model": self.model, "temperature": 0, "response_format": {"type": "json_object"},
-                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
+                "messages": [{"role": "system", "content": self.system_prompt}, {"role": "user", "content": user}]}
         last_err = None
         for attempt in range(self.max_retries):
             try:

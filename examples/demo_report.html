@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>合同条款审核报告 - sample-msa</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 16px; color: #1f2937; }
+  .stats { display: flex; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
+  .card { background: #f3f4f6; padding: 10px 16px; border-radius: 8px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 13px; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.ok { background: #d1fae5; color: #065f46; }
+  .badge.warn { background: #fee2e2; color: #991b1b; }
+  .source { background: #fafafa; border: 1px solid #e5e7eb; padding: 16px; border-radius: 8px; white-space: pre-wrap; line-height: 1.65; font-size: 13px; }
+  mark.hl.ok { background: #bbf7d0; padding: 1px 2px; border-radius: 3px; }
+  mark.hl.review { background: #fecaca; padding: 1px 2px; border-radius: 3px; }
+</style>
+</head>
+<body>
+  <h1>合同条款审核报告：sample-msa</h1>
+  <div class="stats">
+    <div class="card">抽取条款：<strong>3</strong></div>
+    <div class="card">原文落地：<strong>3</strong></div>
+    <div class="card">需人工复核：<strong>3</strong></div>
+    <div class="card">表格四元组：<strong>2</strong></div>
+  </div>
+  <h2>条款清单</h2>
+  <table>
+    <thead><tr><th>类别</th><th>状态</th><th>置信度</th><th>原文区间</th><th>条款文本</th></tr></thead>
+    <tbody><tr><td>Governing Law</td><td><span class="badge warn">需复核</span></td><td>0.50</td><td>0–70</td><td>This Agreement shall be governed by the laws of the State of New York.</td></tr><tr><td>Termination For Convenience</td><td><span class="badge warn">需复核</span></td><td>0.50</td><td>71–125</td><td>Either party may terminate this Agreement at any time.</td></tr><tr><td>Cap On Liability</td><td><span class="badge warn">需复核</span></td><td>0.50</td><td>127–186</td><td>In no event shall aggregate liability exceed the fees paid.</td></tr></tbody>
+  </table>
+  <h2>表格四元组（行—列—值—单位）</h2><table><thead><tr><th>行</th><th>列</th><th>值</th><th>单位</th></tr></thead><tbody><tr><td>Setup Fee</td><td>Amount</td><td>1200</td><td>元</td></tr><tr><td>Annual Support</td><td>Amount</td><td>500</td><td>元</td></tr></tbody></table>
+  <h2>原文溯源高亮</h2>
+  <div class="source"><mark class="hl review" title="Governing Law (conf=0.50)">This Agreement shall be governed by the laws of the State of New York.</mark> <mark class="hl review" title="Termination For Convenience (conf=0.50)">Either party may terminate this Agreement at any time.</mark>
+
+<mark class="hl review" title="Cap On Liability (conf=0.50)">In no event shall aggregate liability exceed the fees paid.</mark></div>
+</body>
+</html>

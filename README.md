@@ -12,14 +12,31 @@
 
 ## 本仓库实现的部分
 
+```text
+PDF / 按页输入 ─▶ parser.py (Docling 适配 + tables.py 跨页表格四元组)
+                    │
+                    ▼
+                llm.py / extractors.py (分块 + 结构化抽取)
+                    │
+                    ▼
+                grounding.py (三级原文回查 + 需复核标记)
+                    │
+        ┌───────────┴───────────┐
+        ▼                       ▼
+  html_report.py          metrics.py (CUAD 逐类 P/R/F1 评测)
+  (单文件高亮审核报告)
+```
+
+- `clausereview/parser.py`：解析层与抽取层解耦，提供 `parse_pdf()`（基于 Docling）和轻量级 `parse_pages()`，并串联 `tables.py` 输出表格四元组。
 - `clausereview/grounding.py`：原文回查。精确 → 空白归一 → 模糊三级对齐；对不上原文的条款标记为未落地，转人工复核。
 - `clausereview/tables.py`：合并单元格展开、按表头相似度和页码拼接跨页表格、转成 行-列-值-单位 四元组。
+- `clausereview/html_report.py`：生成单文件 HTML 审核报告，在原文中高亮命中条款、标记「需复核/已核验」并展示表格四元组。
 - `clausereview/metrics.py`：逐类 precision / recall，按业务权重加权；漏检与误报分开统计；小样本类别单独报告、不计入均值。
-- `clausereview/cuad.py`、`extractors.py`、`__main__.py`：CUAD 加载、抽取器接口（规则基线 + LangExtract 适配）、评测入口。
+- `clausereview/cuad.py`、`extractors.py`、`llm.py`、`__main__.py`：CUAD 加载、抽取器接口（规则基线 / OpenAI 兼容接口 / LangExtract 适配）、评测入口。
 
 ## 当前状态（请如实阅读）
 
-- 单元测试覆盖回查、表格、评测口径、CUAD 加载，共 11 个（含 LLM 抽取器），用小型样例，不依赖模型与网络。
+- 单元测试覆盖回查、表格、解析适配、HTML 报告、评测口径、CUAD 加载、LLM 抽取器，共 14 个，用小型样例，不依赖模型与网络。
 - 已在 CUAD 官方 test 集上跑出一次实测结果，见文末「实测结果」。规则基线只覆盖 5 个类别，仅用于验证评测链路。
 - 接入真实模型需要 `pip install -e .[llm]` 并配置模型 key。
 

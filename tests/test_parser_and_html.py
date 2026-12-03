@@ -45,3 +45,13 @@ def test_render_html_highlights_and_marks_review():
     assert "需复核" in out and "已核验" in out
     assert "&lt;script&gt;" in out
     assert "1200" in out and "元" in out
+
+
+def test_render_html_localizes_category_by_contract_language():
+    zh_doc = Document(doc_id="zh", text="本协议由甲乙双方签署，适用中华人民共和国法律。")
+    en_doc = Document(doc_id="en", text="This Agreement shall be governed by New York law.")
+    c = Clause(category="Governing Law", text="适用中华人民共和国法律", start=11, end=23, confidence=0.95, grounded=True)
+    zh_html = render_html(zh_doc, [c])
+    en_html = render_html(en_doc, [c.model_copy(update={"text": "governed by New York law", "start": 24, "end": 48})])
+    assert "适用法律" in zh_html
+    assert "Governing Law" in en_html and "适用法律" not in en_html

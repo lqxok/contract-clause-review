@@ -90,3 +90,12 @@ uv run python -m clausereview --cuad <cuad>/data/test.json --extractor llm `
 
 - `Uncapped Liability` F1 从 0.67 升至 **0.89**（Precision 0.57 → 1.00）；`Post-Termination Services` F1 从 0.22 升至 **0.35**；`Cap On Liability` F1 从 0.48 升至 **0.56**；但 `Minimum Commitment` 从 0.36 降至 0.20（过严约束的代价，后续需单独调优）。
 - 示例 HTML 审核报告见 [examples/demo_report.html](examples/demo_report.html)。
+
+## 本地 Web 界面（可直接试用）
+
+```powershell
+uv run python -m clausereview.web
+# 打开浏览器访问 http://127.0.0.1:8000
+```
+
+支持粘贴合同文本或上传文件，免费规则基线可秒级体验原文高亮与人工复核标记；填入自己的 DeepSeek API Key 即可跑 41 类条款抽取，并支持一键下载单文件 HTML 审核报告。

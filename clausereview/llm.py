@@ -83,7 +83,7 @@ class OpenAICompatExtractor:
     def __init__(self, model: str = "deepseek-flash", base_url: str = "https://api.deepseek.com",
                  descriptions: dict[str, str] | None = None, cache_dir: str | Path = ".cache/llm",
                  api_key_env: str = "CLAUSEREVIEW_API_KEY", timeout: float = 300.0, max_retries: int = 3,
-                 prompt_version: str = PROMPT_VERSION):
+                 prompt_version: str = PROMPT_VERSION, api_key: str | None = None):
         if prompt_version not in PROMPTS:
             raise ValueError(f"unknown prompt_version: {prompt_version}")
         self.model, self.base_url = model, base_url.rstrip("/")
@@ -91,6 +91,7 @@ class OpenAICompatExtractor:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.api_key_env, self.timeout, self.max_retries = api_key_env, timeout, max_retries
+        self._api_key = api_key
         self.prompt_version = prompt_version
         self.system_prompt = PROMPTS[prompt_version]
         self.stats = {"calls": 0, "cache_hits": 0, "ungrounded": 0, "clauses": 0,
@@ -113,7 +114,7 @@ class OpenAICompatExtractor:
         if path.exists():
             self._bump(cache_hits=1)
             return json.loads(path.read_text(encoding="utf-8"))
-        api_key = os.environ.get(self.api_key_env)
+        api_key = self._api_key or os.environ.get(self.api_key_env)
         if not api_key:
             raise RuntimeError(f"set {self.api_key_env} in the environment")
         body = {"model": self.model, "temperature": 0, "response_format": {"type": "json_object"},

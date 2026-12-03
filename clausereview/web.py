@@ -39,6 +39,18 @@ SAMPLE_CONTRACT = """Exhibit 10.16 SUPPLY CONTRACT
 
 5. Non-Compete & Audit Rights: During the term of this Agreement, Supplier shall not compete with Buyer in the designated territory. Buyer shall have the right to audit Supplier's relevant books and records once per calendar year."""
 
+SAMPLE_CONTRACT_ZH = """供货合作协议（示例）
+
+1. 签约方与日期：本协议由甲乙双方于 2026 年 1 月 15 日签署。甲方为深圳乐活供应链管理有限公司，乙方为埃克米科技有限公司。
+
+2. 适用法律：本协议的订立、效力及争议解决均受中华人民共和国法律管辖，本协议适用北京市朝阳区人民法院管辖。
+
+3. 解除条款：协议有效期内，任何一方提前三十（30）日书面通知对方，均可随时解除本协议，无需承担违约责任。
+
+4. 赔偿责任上限：在任何情况下，乙方在本协议项下的累计赔偿责任总额不超过甲方在索赔前十二（12）个月内实际支付的服务费用。
+
+5. 竞业限制与审计权：合作期间，乙方不得在指定区域内与甲方开展竞争性业务，不得从事同类型竞业合作。甲方有权每年一次查阅账簿并核查相关财务记录。"""
+
 _INDEX_HTML = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -78,7 +90,8 @@ _INDEX_HTML = """<!DOCTYPE html>
 <header>
   <h1>合同条款审查系统 <span class="tag">Grounding + Per-Category Eval</span></h1>
   <div class="btns">
-    <button type="button" class="secondary" id="loadSample">加载示例合同</button>
+    <button type="button" class="secondary" id="loadSample">加载英文示例</button>
+    <button type="button" class="secondary" id="loadSampleZh">加载中文示例</button>
     <button type="button" class="secondary" id="downloadBtn" disabled>下载 HTML 报告</button>
   </div>
 </header>
@@ -131,6 +144,7 @@ _INDEX_HTML = """<!DOCTYPE html>
 </main>
 <script>
 const sampleText = __SAMPLE_JSON__;
+const sampleTextZh = __SAMPLE_ZH_JSON__;
 const extractorSel = document.getElementById('extractor');
 const llmBox = document.getElementById('llmBox');
 const form = document.getElementById('reviewForm');
@@ -148,7 +162,12 @@ extractorSel.addEventListener('change', () => {
 document.getElementById('loadSample').addEventListener('click', () => {
   document.getElementById('docId').value = 'sample-supply-contract';
   document.getElementById('contractText').value = sampleText;
-  statusMsg.textContent = '已填入示例合同，直接点「开始审查」即可体验。';
+  statusMsg.textContent = '已填入英文示例合同，直接点「开始审查」即可体验。';
+});
+document.getElementById('loadSampleZh').addEventListener('click', () => {
+  document.getElementById('docId').value = '中文供货协议示例';
+  document.getElementById('contractText').value = sampleTextZh;
+  statusMsg.textContent = '已填入中文示例合同，直接点「开始审查」即可体验。';
 });
 downloadBtn.addEventListener('click', () => {
   if (!lastHtml) return;
@@ -195,7 +214,11 @@ def _load_default_descriptions() -> dict[str, str]:
 @app.get("/", response_class=HTMLResponse)
 def index() -> str:
     import json
-    return _INDEX_HTML.replace("__SAMPLE_JSON__", json.dumps(SAMPLE_CONTRACT, ensure_ascii=False))
+    return (
+        _INDEX_HTML
+        .replace("__SAMPLE_JSON__", json.dumps(SAMPLE_CONTRACT, ensure_ascii=False))
+        .replace("__SAMPLE_ZH_JSON__", json.dumps(SAMPLE_CONTRACT_ZH, ensure_ascii=False))
+    )
 
 
 @app.post("/review")

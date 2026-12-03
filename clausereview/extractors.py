@@ -14,15 +14,18 @@ from .schema import Clause, Document
 
 # 少量类别关键词，仅作基线示例，不追求覆盖 CUAD 全部 41 类
 KEYWORDS: dict[str, list[str]] = {
-    "Governing Law": ["governed by", "governing law", "laws of the"],
+    "Governing Law": ["governed by", "governing law", "laws of the", "适用法律", "法律管辖", "本协议适用"],
     "Termination For Convenience": ["terminate this agreement for convenience", "terminate for convenience",
-                                    "terminate this agreement at any time"],
-    "Cap On Liability": ["in no event shall", "aggregate liability", "liability shall not exceed"],
-    "Non-Compete": ["shall not compete", "non-compete", "not engage in any business"],
-    "Audit Rights": ["right to audit", "audit rights", "inspect the books"],
+                                    "terminate this agreement at any time", "随时解除", "无因解除", "提前书面通知解除"],
+    "Cap On Liability": ["in no event shall", "aggregate liability", "liability shall not exceed",
+                         "赔偿责任上限", "累计赔偿", "不超过"],
+    "Non-Compete": ["shall not compete", "non-compete", "not engage in any business",
+                    "不得竞争", "竞业限制", "不得从事"],
+    "Audit Rights": ["right to audit", "audit rights", "inspect the books",
+                     "审计权", "查阅账簿", "核查财务记录"],
 }
 
-_SENT = re.compile(r"(?<=[.;])\s+(?=[A-Z0-9(])")
+_SENT = re.compile(r"(?<=[.;])\s+(?=[A-Z0-9(])|(?<=[。；])\s*")
 
 
 class Extractor(Protocol):

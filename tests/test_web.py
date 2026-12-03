@@ -22,3 +22,13 @@ def test_web_index_and_keyword_review():
 def test_web_rejects_empty_and_missing_key():
     assert client.post("/review", data={"text": "", "extractor": "keyword"}).status_code == 400
     assert client.post("/review", data={"text": "hello", "extractor": "llm", "api_key": ""}).status_code == 400
+
+
+def test_web_chinese_sample_review():
+    from clausereview.web import SAMPLE_CONTRACT_ZH
+
+    res = client.post("/review", data={"doc_id": "zh-demo", "text": SAMPLE_CONTRACT_ZH, "extractor": "keyword"})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["total"] >= 4
+    assert body["grounded"] == body["total"]
